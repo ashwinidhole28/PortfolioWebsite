@@ -20,10 +20,17 @@ app.use(
   })
 );
 
-const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
+const defaultOrigins = [
+  "http://localhost:5173",
+  "https://ashwini-dev-portfolio-website.onrender.com",
+];
+
+const envOrigins = (process.env.FRONTEND_URL || "")
   .split(",")
   .map((o) => o.trim())
   .filter(Boolean);
+
+const allowedOrigins = [...new Set([...defaultOrigins, ...envOrigins])];
 
 app.use(
   cors({
