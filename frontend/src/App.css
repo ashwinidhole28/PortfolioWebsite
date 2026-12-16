@@ -1,0 +1,561 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --bg-canvas: #070913;
+  --bg-surface: #080d1e;
+  --bg-elevated: #0d152d;
+  --bg-pill: #131d3b;
+  --border-subtle: rgba(56, 189, 248, 0.16);
+  --border-card: rgba(56, 189, 248, 0.18);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-cyan: #22d3ee;
+  --accent-cyan-deep: #06b6d4;
+  --accent-blue: #3b82f6;
+  --accent-indigo: #4f46e5;
+  --accent-purple: #8b5cf6;
+  --accent-purple-deep: #7c3aed;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Unified Type Scale Across All Pages */
+  --fs-eyebrow: 0.78rem;
+  --fs-title: clamp(1.85rem, 3.2vw, 2.45rem);
+  --fs-section: clamp(1.5rem, 2.6vw, 2rem);
+  --fs-card-title: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.92rem;
+  --fs-badge: 0.8rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+html,
+body,
+#root {
+  background-color: var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
+   overflow-x: clip;
+}
+
+.font-monospace,
+code,
+pre {
+  font-family: var(--font-mono) !important;
+}
+
+.code-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.06;
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  color: #38bdf8;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.app-foreground {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+@media (min-width: 576px) {
+  .app-foreground {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .app-foreground {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.app-foreground .row > [class*="col-"] {
+  min-width: 0;
+}
+
+.app-foreground .container,
+.app-foreground .container-fluid {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  max-width: 100%;
+}
+
+@media (min-width: 576px) {
+  .app-foreground .container,
+  .app-foreground .container-fluid {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Unified Eyebrow Label */
+.page-eyebrow,
+.about-eyebrow,
+.journey-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  color: var(--accent-cyan) !important;
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Unified Main Heading (same across Skills, Selected Projects, and My Resume) */
+.section-heading,
+.page-title,
+.resume-cta-heading {
+  font-family: var(--font-sans) !important;
+  font-size: clamp(1.65rem, 3.2vw, 2.45rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--text-primary) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+  overflow-wrap: break-word;
+}
+
+/* Optional Gradient Highlight Span (only for spans inside headings) */
+.text-gradient-accent,
+.about-gradient-text {
+  background: linear-gradient(
+    90deg,
+    var(--accent-cyan-deep) 0%,
+    var(--accent-blue) 50%,
+    var(--accent-purple) 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.page-subtitle,
+.resume-cta-subtext {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* Unified About Me Button System */
+.btn-about-primary,
+.about-hire-btn,
+.resume-btn-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(
+    90deg,
+    var(--accent-cyan-deep) 0%,
+    var(--accent-indigo) 55%,
+    var(--accent-purple-deep) 100%
+  );
+  color: #ffffff !important;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.72rem 1.55rem;
+  border-radius: 999px;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.38);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-about-primary:hover,
+.about-hire-btn:hover,
+.resume-btn-view:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 28px rgba(6, 182, 212, 0.42);
+}
+
+.btn-about-primary:active,
+.about-hire-btn:active,
+.resume-btn-view:active {
+  transform: translateY(0);
+}
+
+.btn-about-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary) !important;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.72rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-about-secondary:hover {
+  transform: translateY(-2px);
+  background-color: var(--bg-pill);
+  border-color: var(--accent-cyan);
+}
+
+.btn-about-secondary:active {
+  transform: translateY(0);
+}
+
+.btn-about-success,
+.resume-btn-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+  color: #ffffff !important;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.72rem 1.55rem;
+  border-radius: 999px;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-about-success:hover,
+.resume-btn-download:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 26px rgba(16, 185, 129, 0.4);
+}
+
+.btn-about-success:active,
+.resume-btn-download:active {
+  transform: translateY(0);
+}
+
+/* Shared Surface Cards (Obsidian + Elevated Dark) */
+.surface-card-obsidian,
+.about-card-wrapper {
+  background: radial-gradient(
+      circle at 18% 50%,
+      rgba(56, 189, 248, 0.08),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 82% 30%,
+      rgba(124, 58, 237, 0.1),
+      transparent 50%
+    ),
+    var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.surface-card-elevated,
+.about-stat-box,
+.timeline-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.surface-card-elevated:hover,
+.about-stat-box:hover,
+.timeline-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.42);
+}
+
+/* Skill Dial & Pills Mobile Safety */
+.skill-dial-wrapper {
+  width: min(100%, 320px);
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 576px) {
+  .skill-dial-wrapper {
+    width: min(100%, 380px);
+  }
+}
+
+@media (min-width: 992px) {
+  .skill-dial-wrapper {
+    width: min(100%, 450px);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .skill-dial-wrapper button,
+  .skill-dial-wrapper .badge,
+  .skill-dial-wrapper [class*="pill"] {
+    font-size: 0.72rem !important;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* About Me Section Styling */
+.about-blob-stage {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+}
+
+.about-blob-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 32px rgba(79, 70, 229, 0.35));
+}
+
+.about-squiggle {
+  position: absolute;
+  top: 22%;
+  right: 2%;
+}
+
+/* Experience & Education Timeline */
+.timeline-col-underline {
+  height: 2px;
+  width: 68px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-purple-deep) 100%);
+}
+
+.timeline-track {
+  border-left: 2px solid transparent;
+  border-image: linear-gradient(
+      180deg,
+      var(--accent-cyan) 0%,
+      var(--accent-blue) 55%,
+      var(--accent-purple-deep) 100%
+    )
+    1;
+}
+
+.timeline-node {
+  position: absolute;
+  left: -31px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.timeline-node-cyan {
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2),
+    0 0 14px rgba(34, 211, 238, 0.85);
+}
+
+.timeline-node-purple {
+  background-color: var(--accent-purple);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22),
+    0 0 14px rgba(139, 92, 246, 0.85);
+}
+
+.timeline-date-pill {
+  background-color: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+  font-weight: 500;
+  padding: 0.38rem 0.75rem;
+}
+
+.timeline-bullets,
+.timeline-bullets li {
+  font-size: var(--fs-small);
+}
+
+.timeline-bullets li::marker {
+  color: var(--text-muted);
+}
+
+.timeline-tag-pill {
+  background-color: var(--bg-pill);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: var(--text-secondary);
+  font-size: var(--fs-badge);
+  font-weight: 500;
+  padding: 0.38rem 0.72rem;
+}
+
+.last-mb-0:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Consistent Vertical Spacing Between Home Sections & Footer */
+.home-section-block {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  position: relative;
+}
+
+.home-section-block:not(:last-child)::after {
+  content: "";
+  display: block;
+  width: min(88%, 1120px);
+  height: 1px;
+  margin: 4.5rem auto 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.22) 30%,
+    rgba(139, 92, 246, 0.22) 70%,
+    transparent 100%
+  );
+}
+
+.home-section-last {
+  padding-bottom: 5.5rem;
+}
+
+footer {
+  margin-top: 2rem;
+}
+
+/* Resume Page & Print Layout */
+.resume-sheet {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.resume-section-title {
+  color: var(--accent-cyan);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.14em;
+}
+
+.resume-skill-pill {
+  background-color: var(--bg-pill);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: var(--text-primary);
+  font-size: var(--fs-badge);
+  font-weight: 500;
+}
+
+.resume-item-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+@media print {
+  .no-print,
+  header,
+  footer,
+  .code-watermark {
+    display: none !important;
+  }
+
+  body,
+  .resume-page-container,
+  .resume-sheet {
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .resume-sheet h2,
+  .resume-sheet h3,
+  .resume-sheet h4,
+  .resume-sheet p,
+  .resume-sheet li,
+  .resume-sheet div,
+  .resume-sheet span {
+    color: #111827 !important;
+  }
+
+  .resume-section-title,
+  .resume-sheet .text-info {
+    color: #0369a1 !important;
+  }
+
+  .resume-item-card,
+  .resume-skill-pill {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+  }
+}
+
+/* My Resume CTA Section */
+.resume-cta-block {
+  padding: 1.5rem 0.5rem;
+}
+
+.resume-cta-underline {
+  width: 68px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-purple-deep) 100%);
+}
+
+
+.hero-code-bg {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+}
+
+.hero-code-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(7, 9, 19, 0.55) 0%, rgba(7, 9, 19, 0.88) 78%),
+    linear-gradient(180deg, rgba(7, 9, 19, 0.45) 0%, rgba(7, 9, 19, 0.92) 100%);
+}
+
+.hero-code-bg > * {
+  position: relative;
+  z-index: 1;
+}
