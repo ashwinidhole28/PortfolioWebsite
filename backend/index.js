@@ -86,12 +86,70 @@ const mailTransporter =
         port: Number(process.env.MAIL_PORT) || 587,
         secure: Number(process.env.MAIL_PORT) === 465,
         requireTLS: Number(process.env.MAIL_PORT) !== 465,
+        connectionTimeout: 8000,
+        greetingTimeout: 8000,
+        socketTimeout: 10000,
         auth: {
           user: process.env.MAIL_USER.trim(),
           pass: process.env.MAIL_PASS.replace(/\s+/g, ""),
         },
       })
     : null;
+
+async function sendContactNotification({ cleanName, cleanEmail, cleanSubject, cleanMessage }) {
+  const recipient = (process.env.NOTIFY_EMAIL || process.env.MAIL_USER || "").trim();
+  const subjectLine = cleanSubject || `Portfolio Inquiry from ${cleanName}`;
+  const textBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\n\nMessage:\n${cleanMessage}`;
+
+  if (process.env.RESEND_API_KEY) {
+    if (!recipient) {
+      throw new Error("NOTIFY_EMAIL or MAIL_USER is required for Resend notifications.");
+    }
+    const fromAddress = (process.env.MAIL_FROM || "onboarding@resend.dev").trim();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+
+    try {
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY.trim()}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: `Portfolio Contact <${fromAddress}>`,
+          to: [recipient],
+          reply_to: cleanEmail,
+          subject: subjectLine,
+          text: textBody,
+        }),
+        signal: controller.signal,
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data?.message || `Resend API error (${response.status})`);
+      }
+      return { provider: "resend", id: data.id };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  if (!mailTransporter) {
+    return null;
+  }
+
+  const info = await mailTransporter.sendMail({
+    from: `"Portfolio Contact" <${process.env.MAIL_USER.trim()}>`,
+    to: recipient,
+    replyTo: cleanEmail,
+    subject: subjectLine,
+    text: textBody,
+  });
+
+  return { provider: "smtp", id: info.messageId };
+}
 
 const getJwtSecret = () => process.env.JWT_SECRET || process.env.ADMIN_TOKEN;
 
@@ -508,8 +566,8 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
 
     console.log("Saved contact message:", insertResult.recordset[0]);
 
-    if (!mailTransporter) {
-      console.warn("Mail skipped: MAIL_USER or MAIL_PASS is missing in .env");
+    if (!process.env.RESEND_API_KEY && !mailTransporter) {
+      console.warn("Mail skipped: RESEND_API_KEY or MAIL_USER/MAIL_PASS is missing in env");
       return res.status(201).json({
         status: "saved",
         message: "Message saved, though email notification is not configured yet.",
@@ -517,16 +575,15 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
     }
 
     try {
-      const info = await mailTransporter.sendMail({
-        from: `"Portfolio Contact" <${process.env.MAIL_USER.trim()}>`,
-        to: (process.env.NOTIFY_EMAIL || process.env.MAIL_USER).trim(),
-        replyTo: cleanEmail,
-        subject: cleanSubject || `Portfolio Inquiry from ${cleanName}`,
-        text: `Name: ${cleanName}\nEmail: ${cleanEmail}\n\nMessage:\n${cleanMessage}`,
+      const sent = await sendContactNotification({
+        cleanName,
+        cleanEmail,
+        cleanSubject,
+        cleanMessage,
       });
-      console.log("Email sent:", info.messageId);
+      console.log("Email sent:", sent);
     } catch (mailErr) {
-      console.error("Nodemailer sendMail failed:", {
+      console.error("Contact email failed:", {
         message: mailErr.message,
         code: mailErr.code,
         command: mailErr.command,
